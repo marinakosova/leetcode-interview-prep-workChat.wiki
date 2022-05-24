@@ -16,4 +16,5 @@ const containsDuplicate = function(nums) {
 
     return false;
 };
+// Time O(n), space O(n)
 ```
