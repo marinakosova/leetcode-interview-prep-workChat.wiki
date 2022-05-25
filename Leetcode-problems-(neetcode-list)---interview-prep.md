@@ -18,3 +18,38 @@ const containsDuplicate = function(nums) {
 };
 // Time O(n), space O(n)
 ```
+## 242. Valid Anagram
+``` javascript
+const isAnagram = function(s, t) {
+    if (s.length !== t.length) return false;
+
+    let mapS = {};
+    let mapT = {};
+
+    for (let i = 0; i < s.length; i++) {
+        if (!mapS[s[i]]) {
+            mapS[s[i]] = 1;
+        } else {
+            mapS[s[i]] = mapS[s[i]] + 1;
+        }
+
+    }
+
+    for (let j = 0; j < t.length; j++) {
+        if (!mapT[t[j]]) {
+            mapT[t[j]] = 1;
+        } else {
+            mapT[t[j]] = mapT[t[j]] + 1;
+        }
+    }
+
+    for (char in mapS) {
+        if (mapS[char] !== mapT[char]) {
+            return false;
+        }
+    }
+    return true;
+}
+console.log(isAnagram("ab", "a")); // false
+console.log(isAnagram("anagram", "nagaram")); // true
+```
