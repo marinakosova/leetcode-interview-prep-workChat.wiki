@@ -52,4 +52,5 @@ const isAnagram = function(s, t) {
 }
 console.log(isAnagram("ab", "a")); // false
 console.log(isAnagram("anagram", "nagaram")); // true
+// Time O(s+t), space O(s+t)
 ```
