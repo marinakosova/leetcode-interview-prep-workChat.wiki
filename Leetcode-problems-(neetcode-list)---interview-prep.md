@@ -93,3 +93,25 @@ console.log(twoSum([2, 7, 11, 15], 9));
 console.log(twoSum([3, 2, 4], 6));
 // Time O(n), space O(n)
 ```
+## 49. Group Anagrams
+``` javascript
+const groupAnagrams = function(strs) {
+    const sortedStrs = strs.map(word => word.split('').sort().join(''));
+    //['aet', 'aet', 'ant', 'aet', 'ant', 'abt']
+    const map = {};
+
+    for (let i = 0; i < strs.length; i++) {
+        console.log([sortedStrs[i]])
+        if (!map[sortedStrs[i]]) {
+            map[sortedStrs[i]] = [strs[i]];
+        } else {
+            map[sortedStrs[i]].push(strs[i]);
+        }
+    }
+
+    return Object.values(map);
+};
+
+console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
+// Time O(n*nlogn), Space O(n)
+```
