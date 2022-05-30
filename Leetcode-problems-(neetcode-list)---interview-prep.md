@@ -43,7 +43,7 @@ const isAnagram = function(s, t) {
         }
     }
 
-    for (char in mapS) {
+    for (let char in mapS) {
         if (mapS[char] !== mapT[char]) {
             return false;
         }
