@@ -145,4 +145,5 @@ const topKFrequent = function(nums, k) {
 
     return result;
 };
+console.log(topKFrequent([4, 4, 4, 2, 2, 3], 2)); // [4, 2]
 ```
