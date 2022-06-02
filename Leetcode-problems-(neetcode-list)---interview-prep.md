@@ -115,3 +115,34 @@ const groupAnagrams = function(strs) {
 console.log(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
 // Time O(n*nlogn), Space O(n)
 ```
+## 347. Top K Frequent Elements
+``` javascript
+const topKFrequent = function(nums, k) {
+    let map = new Map();
+
+    for (let value of nums) {
+        if (!map.has(value)) {
+            map.set(value, 1);
+        } else {
+            map.set(value, map.get(value) + 1);
+        }
+    }
+    console.log(map); // {4 => 3, 2 => 2, 3 => 1}
+
+    let arrayOfPairs = [];
+
+    for (let [key, value] of map) {
+        arrayOfPairs.push([key, value]); [[4, 3], [2, 2], [3, 1]]
+    }
+
+    arrayOfPairs.sort((a, b) => b[1] - a[1]); // values are now sorted
+
+    let result = [];
+
+    for (let i = 0; i < k; i++) {
+        result.push(arrayOfPairs[i][0]);
+    }
+
+    return result;
+};
+```
