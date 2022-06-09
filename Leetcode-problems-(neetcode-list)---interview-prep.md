@@ -147,3 +147,25 @@ const topKFrequent = function(nums, k) {
 };
 console.log(topKFrequent([4, 4, 4, 2, 2, 3], 2)); // [4, 2]
 ```
+## 238. Product of Array Except Self
+``` javascript
+const productExceptSelf = function(nums) {
+    const output = [];
+    const size = nums.length;
+    debugger;
+    // calculate product from the left side
+    for (let i = 0, acc = 1; i < size; i++) {
+        output[i] = acc;
+        acc *= nums[i];
+    }
+    // calculate product from the right side
+    for (let i = size - 1, acc = 1; i >= 0; i--) {
+        output[i] *= acc;
+        acc *= nums[i];
+    }
+
+    return output;
+};
+console.log(productExceptSelf([1, 2, 3, 4])); // [24,12,8,6]
+// Time O(n), Space O(n)
+```
