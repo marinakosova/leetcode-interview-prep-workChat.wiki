@@ -263,3 +263,20 @@ const threeSum = function (nums, target = 0) {
 
 console.log(threeSum(array)); // [[-1,-1,2],[-1,0,1]]
 ```
+## 125. Valid Palindrome
+``` javascript
+const isPalindrome = function(s) {
+    s = s.replace(/[\W|_]/g, '').toLowerCase();
+    let left = 0,
+        right = s.length - 1;
+
+    while (left < right) {
+        if (s[left] !== s[right]) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    return true;
+}
+```
