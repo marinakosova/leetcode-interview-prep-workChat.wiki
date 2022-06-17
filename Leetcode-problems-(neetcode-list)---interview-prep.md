@@ -92,6 +92,27 @@ function twoSum(nums, target) {
 console.log(twoSum([2, 7, 11, 15], 9));
 console.log(twoSum([3, 2, 4], 6));
 // Time O(n), space O(n)
+//////////////////////
+/////////////////////
+function twoSum(nums, target) {
+    let left = 0;
+    let right = nums.length - 1;
+
+    while (left < right) {
+        if (nums[left] + nums[right] === target) {
+            return [left, right];
+        }
+
+
+        if (nums[left] + nums[right] > target) {
+            right--;
+        } else {
+            left++;
+        }
+    }
+}
+console.log(twoSum([2, 7, 11, 15], 13)); // [0, 2]
+// Time O(n), space O(1)
 ```
 ## 49. Group Anagrams
 ``` javascript
