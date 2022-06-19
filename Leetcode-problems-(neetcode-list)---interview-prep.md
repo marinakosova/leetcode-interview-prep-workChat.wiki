@@ -280,3 +280,29 @@ const isPalindrome = function(s) {
     return true;
 }
 ```
+## 26. Remove Duplicates from Sorted Array
+``` javascript
+// Given an array of sorted numbers, remove all duplicates from it. 
+// You should not use any extra space; after removing the duplicates in-place 
+// return the length of the subarray that has no duplicate in it.
+
+// Input: [2, 3, 3, 3, 6, 9, 9]
+// Output: 4
+// Explanation: The first four elements after removing the duplicates will be [2, 3, 6, 9].
+
+// Input: [2, 2, 2, 11]
+// Output: 2
+// Explanation: The first two elements after removing the duplicates will be [2, 11].
+const removeDuplicates = function(nums) {
+    let nextNonDuplicate = 1;
+
+    for (let i = 0; i < nums.length; i++) {
+        if (nums[i] !== nums[nextNonDuplicate - 1]) {
+            nums[nextNonDuplicate] = nums[i];
+            nextNonDuplicate++;
+        }
+    }
+    return nextNonDuplicate;
+};
+console.log(removeDuplicates([2, 2, 2, 11]));
+```
