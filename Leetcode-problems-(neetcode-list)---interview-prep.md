@@ -306,3 +306,48 @@ const removeDuplicates = function(nums) {
 };
 console.log(removeDuplicates([2, 2, 2, 11]));
 ```
+## 977. Squares of a Sorted Array
+``` javascript
+// Given a sorted array, create a new array containing squares of all the numbers 
+// of the input array in the sorted order.
+
+// Input: [-2, -1, 0, 2, 3]
+// Output: [0, 1, 4, 4, 9]
+
+// Input: [-3, -1, 0, 1, 2]
+// Output: [0, 1, 1, 4, 9]
+const sortedSquares = function(nums) {
+    let resultArray = [];
+
+    for (let i = 0; i < nums.length; i++) {
+        let squaresNum = nums[i] * nums[i];
+        resultArray.push(squaresNum);
+    }
+
+    return resultArray.sort((a, b) => a - b);
+};
+console.log(sortedSquares([-7, -3, 2, 3, 11])); // [4, 9, 9, 49, 121]
+// Space O(n), Time O(nlogn)
+
+////////////////////
+///////////////////
+const sortedSquares2 = function(nums) {
+    let resultArray = [];
+    let left = 0;
+    let right = nums.length - 1;
+    let index = nums.length - 1;
+
+    while (left <= right) {
+        if (Math.abs(nums[right] > Math.abs(nums[left]))) {
+            resultArray[index] = nums[right] * nums[right];
+            right--;
+        } else {
+            resultArray[index] = nums[left] * nums[left];
+            left++;
+        }
+        index--;
+    }
+    return resultArray;
+}
+// Space O(n), Time O(n)
+```
