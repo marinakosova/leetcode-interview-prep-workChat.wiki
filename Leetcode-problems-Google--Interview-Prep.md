@@ -351,3 +351,27 @@ const sortedSquares2 = function(nums) {
 }
 // Space O(n), Time O(n)
 ```
+## 1480. Running Sum of 1d Array
+``` javascript
+// Given an array nums. We define a running sum of an array as runningSum[i] = sum(nums[0]…nums[i]).
+// Return the running sum of nums.
+// Input: nums = [1,2,3,4]
+// Output: [1,3,6,10]
+// Explanation: Running sum is obtained as follows: [1, 1+2, 1+2+3, 1+2+3+4].
+
+const runningSum = function(nums) {
+    // solution with
+    //  const resultArray = [nums[0]];
+    
+    //  for(let i = 1; i < nums.length; i++) {
+    //      resultArray[i] = nums[i] + resultArray[i - 1];
+    //  }
+    //  return resultArray;
+    
+    // solution without extra memory
+    for(let i = 1; i < nums.length; i++) {
+        nums[i] = nums[i] + nums[i - 1];
+    }
+    return nums;
+};
+```
